@@ -8,7 +8,7 @@
     <script src="../js/analytics.js"></script>
 
     <title>AI Calorie Tracker — Axel Lindberg</title>
-    <meta name="description" content="AI Calorie Tracker: a full-stack nutrition tracker that turns natural-language meal descriptions into calorie and macro data from USDA FoodData Central.">
+    <meta name="description" content="AI Calorie Tracker: a full-stack nutrition tracker that turns natural-language meal descriptions into calorie and macro data from USDA FoodData Central, with a median calorie error of 7% on held-out test meals.">
 
     <meta property="og:type" content="article">
     <meta property="og:title" content="AI Calorie Tracker — Axel Lindberg">
@@ -103,15 +103,15 @@
                 <span class="feature-icon" aria-hidden="true">
                     <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></svg>
                 </span>
-                <h3>Grounded data</h3>
-                <p>Nutrition values come from USDA FoodData Central, not model guesses.</p>
+                <h3>Calorie error from 21% to 7%</h3>
+                <p>Cut the median calorie error from 21% to 7% on 48 unseen test meals by using real USDA portion weights instead of model guesses.</p>
             </article>
             <article class="feature">
                 <span class="feature-icon" aria-hidden="true">
-                    <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 9.5"/></svg>
+                    <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
                 </span>
-                <h3>Tested core logic</h3>
-                <p>Unit tests cover the core nutrition calculations.</p>
+                <h3>41% faster logging</h3>
+                <p>Cut logging time from 8.4 s to 4.9 s, and repeat meals to about 1 ms, at $0.0004 per meal by processing foods in parallel and caching API calls.</p>
             </article>
         </section>
 
@@ -120,8 +120,8 @@
             <ol class="steps">
                 <li><strong>Describe</strong><span>The meal is typed or spoken.</span></li>
                 <li><strong>Parse</strong><span>Food items, quantities and units are extracted.</span></li>
-                <li><strong>Match</strong><span>Each item is matched against USDA FoodData Central.</span></li>
-                <li><strong>Convert</strong><span>Portions are converted to grams.</span></li>
+                <li><strong>Match</strong><span>All items are matched against USDA FoodData Central at the same time, in the right preparation state.</span></li>
+                <li><strong>Convert</strong><span>Portions are converted to grams with the food&#39;s measured USDA portion weights.</span></li>
                 <li><strong>Scale</strong><span>Nutrients are scaled to the portion.</span></li>
             </ol>
         </section>
@@ -131,15 +131,19 @@
             <div class="stack">
                 <div>
                     <h3>AI parsing &amp; food matching</h3>
-                    <p>Used the OpenAI API with Pydantic structured outputs to split free text into food items, quantities and units. USDA search results are pre-filtered with RapidFuzz before an LLM picks the matching food, or rejects them all, so nutrition data stays grounded in a trusted source rather than model guesses.</p>
+                    <p>Used the OpenAI API with Pydantic structured outputs to split free text into food items, quantities and units. USDA search results are pre-filtered with RapidFuzz before an LLM picks the matching food, or rejects them all. Raised correct USDA matches from 92% to 97% by making the matcher respect preparation state (cooked vs dry) and retrying with simpler searches when nothing fits.</p>
                 </div>
                 <div>
                     <h3>Nutrition calculation</h3>
-                    <p>Weight units are converted directly and volume units through an estimated density, with an LLM estimate as the fallback for anything else. Per-100 g nutrient values are then scaled to the actual portion, and the core logic is covered by unit tests.</p>
+                    <p>Raised the share of item weights within 25% of the reference from 60% to 79% by converting volumes and sizes ("a cup", "2 large eggs") with the matched food's measured USDA portion weights, instead of asking the LLM for a density. Per-100 g nutrient values are then scaled to the actual portion.</p>
+                </div>
+                <div>
+                    <h3>Evaluation</h3>
+                    <p>Measured every change by building an evaluation harness and a hand-labelled set of 78 meals (30 for development, 48 held out for the final test), run three times against the live APIs. On the test set, meals within 10% of the reference calories went from 35% to 62%. A model comparison against gpt-4.1-mini, gpt-5.4-mini and gpt-5.4-nano kept gpt-4o-mini, which was both the most accurate and the cheapest.</p>
                 </div>
                 <div>
                     <h3>Backend &amp; database</h3>
-                    <p>Designed a REST API in FastAPI for logging and deleting meals, with endpoints for the day's log and totals, backed by a PostgreSQL database running in Docker.</p>
+                    <p>Designed a REST API in FastAPI for logging and deleting meals, with endpoints for the day's log and totals, backed by a PostgreSQL database running in Docker. Added retries, timeouts and clear API errors, grew the test suite from 15 to 59 tests and set up GitHub Actions CI.</p>
                 </div>
                 <div>
                     <h3>Frontend</h3>

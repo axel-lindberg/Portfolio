@@ -8,7 +8,7 @@
     <script src="../js/analytics.js"></script>
 
     <title>Scout-IQ — Axel Lindberg</title>
-    <meta name="description" content="Scout-IQ: a Fantasy Premier League scout where a LightGBM model predicts every player's points for the next five gameweeks and an AI agent explains who to captain, pick and transfer.">
+    <meta name="description" content="Scout-IQ: a Fantasy Premier League scout where a LightGBM model predicts every player's points for the next five gameweeks and an AI agent explains who to captain, pick and transfer. Used to reach the top 0.02% of 11M+ FPL managers.">
     <link rel="canonical" href="https://axel-lindberg.github.io/Portfolio/projects/scout-iq.html">
 
     <meta property="og:type" content="article">
@@ -16,10 +16,10 @@
     <meta property="og:description" content="An ML model and AI agent for Fantasy Premier League.">
     <meta property="og:url" content="https://axel-lindberg.github.io/Portfolio/projects/scout-iq.html">
     <meta property="og:image" content="https://axel-lindberg.github.io/Portfolio/images/scout-iq.webp">
-    <meta property="og:image:alt" content="Scout-IQ predictions table with the AI agent answering &quot;Who should I captain?&quot;">
+    <meta property="og:image:alt" content="Scout-IQ predictions: the top players by expected points beside the selected player&#39;s five-gameweek trend">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://axel-lindberg.github.io/Portfolio/images/scout-iq.webp">
-    <meta name="twitter:image:alt" content="Scout-IQ predictions table with the AI agent answering &quot;Who should I captain?&quot;">
+    <meta name="twitter:image:alt" content="Scout-IQ predictions: the top players by expected points beside the selected player&#39;s five-gameweek trend">
     <meta name="theme-color" content="#000000">
 
     <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
@@ -85,39 +85,42 @@
         <section class="gallery" data-gallery aria-labelledby="gallery-title">
             <div class="gallery-head">
                 <h2 id="gallery-title">Gallery</h2>
-                <span class="gallery-counter" data-gallery-counter>1 / 5</span>
+                <span class="gallery-counter" data-gallery-counter>1 / 6</span>
             </div>
             <div class="gallery-strip" data-gallery-strip>
-                <button type="button" class="gallery-thumb is-selected" data-gallery-thumb data-full="../images/scout-iq.webp" data-caption="Predictions and the AI agent answering &quot;Who should I captain?&quot;" aria-pressed="true" aria-label="Show image 1: Predictions and the AI agent answering &quot;Who should I captain?&quot;">
+                <button type="button" class="gallery-thumb is-selected" data-gallery-thumb data-full="../images/scout-iq.webp" data-caption="Predictions: the top players by expected points, with the selected player&#39;s five-gameweek trend" aria-pressed="true" aria-label="Show image 1: Predictions: the top players by expected points, with the selected player&#39;s five-gameweek trend">
                     <img src="../images/scout-iq.webp" alt="" width="336" height="189" loading="lazy">
                 </button>
-                <button type="button" class="gallery-thumb" data-gallery-thumb data-full="../images/scout-iq_my_team.webp" data-caption="My team: the squad on the pitch with predicted points per player" aria-pressed="false" aria-label="Show image 2: My team: the squad on the pitch with predicted points per player">
+                <button type="button" class="gallery-thumb" data-gallery-thumb data-full="../images/scout-iq_my_team.webp" data-caption="My team: the squad on the pitch with each player's fixture, predicted points and price" aria-pressed="false" aria-label="Show image 2: My team: the squad on the pitch with each player's fixture, predicted points and price">
                     <img src="../images/scout-iq_my_team.webp" alt="" width="336" height="189" loading="lazy">
                 </button>
-                <button type="button" class="gallery-thumb" data-gallery-thumb data-full="../images/scout-iq_transfers.webp" data-pad data-caption="Transfer suggestions with the points gain per gameweek" aria-pressed="false" aria-label="Show image 3: Transfer suggestions with the points gain per gameweek">
+                <button type="button" class="gallery-thumb" data-gallery-thumb data-full="../images/scout-iq_transfers.webp" data-pad data-caption="Transfer suggestions: sell, buy and the net points gain per gameweek" aria-pressed="false" aria-label="Show image 3: Transfer suggestions: sell, buy and the net points gain per gameweek">
                     <img src="../images/scout-iq_transfers.webp" alt="" width="336" height="189" loading="lazy">
                 </button>
-                <button type="button" class="gallery-thumb" data-gallery-thumb data-full="../images/scout-iq_fixtures.webp" data-pad data-caption="Fixture difficulty for every team's next five gameweeks" aria-pressed="false" aria-label="Show image 4: Fixture difficulty for every team's next five gameweeks">
+                <button type="button" class="gallery-thumb" data-gallery-thumb data-full="../images/scout-iq_compare.webp" data-pad data-caption="Compare: up to four players' expected points over the next five gameweeks, head to head" aria-pressed="false" aria-label="Show image 4: Compare: up to four players' expected points over the next five gameweeks, head to head">
+                    <img src="../images/scout-iq_compare.webp" alt="" width="336" height="189" loading="lazy">
+                </button>
+                <button type="button" class="gallery-thumb" data-gallery-thumb data-full="../images/scout-iq_fixtures.webp" data-pad data-caption="Fixture difficulty: every team's next five gameweeks ranked by projected goal difference" aria-pressed="false" aria-label="Show image 5: Fixture difficulty: every team's next five gameweeks ranked by projected goal difference">
                     <img src="../images/scout-iq_fixtures.webp" alt="" width="336" height="189" loading="lazy">
                 </button>
-                <button type="button" class="gallery-thumb" data-gallery-thumb data-full="../images/scout-iq_mae_per_gw.webp" data-pad data-caption="Prediction error per gameweek, model vs baselines" aria-pressed="false" aria-label="Show image 5: Prediction error per gameweek, model vs baselines">
+                <button type="button" class="gallery-thumb" data-gallery-thumb data-full="../images/scout-iq_mae_per_gw.webp" data-pad data-caption="Prediction error per gameweek, model vs baselines" aria-pressed="false" aria-label="Show image 6: Prediction error per gameweek, model vs baselines">
                     <img src="../images/scout-iq_mae_per_gw.webp" alt="" width="336" height="189" loading="lazy">
                 </button>
             </div>
             <figure class="gallery-figure">
                 <div class="gallery-viewer">
-                    <img src="../images/scout-iq.webp" alt="Predictions and the AI agent answering &quot;Who should I captain?&quot;" width="1600" height="900" data-gallery-image>
+                    <img src="../images/scout-iq.webp" alt="Predictions: the top players by expected points, with the selected player&#39;s five-gameweek trend" width="1600" height="900" data-gallery-image>
                     <button type="button" class="gallery-nav gallery-prev" data-gallery-prev aria-label="Previous image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
                     <button type="button" class="gallery-nav gallery-next" data-gallery-next aria-label="Next image"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
                 </div>
-                <figcaption class="gallery-caption" data-gallery-caption aria-live="polite">Predictions and the AI agent answering &quot;Who should I captain?&quot;</figcaption>
+                <figcaption class="gallery-caption" data-gallery-caption aria-live="polite">Predictions: the top players by expected points, with the selected player&#39;s five-gameweek trend</figcaption>
             </figure>
         </section>
 
         <section class="split" aria-labelledby="overview-title">
             <h2 id="overview-title">Overview</h2>
             <div class="split-body">
-                <p class="lead">Every week, millions of FPL managers have to decide who to captain, who to start and who to transfer, mostly based on gut feeling and recent form. Scout-IQ replaces the guesswork with a model.</p>
+                <p class="lead">Every week, millions of FPL managers have to decide who to captain, who to start and who to transfer, mostly based on gut feeling and recent form. Scout-IQ replaces the guesswork with a model, and I used it to reach the top 0.02% of more than 11 million FPL managers.</p>
                 <p class="body-text">It predicts expected points for every player for the next five gameweeks, and an AI agent answers questions like “Who should I captain?” using those predictions and the official injury news. You can load your own FPL team and get the best starting XI, captain and transfer suggestions.</p>
             </div>
         </section>
@@ -125,17 +128,17 @@
         <section class="features" aria-label="Highlights">
             <article class="feature">
                 <span class="feature-icon" aria-hidden="true">
-                    <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-4M12 16V8M17 16V4"/></svg>
+                    <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>
                 </span>
-                <h3>Beats the baselines</h3>
-                <p>Tested walk-forward on the full 2025-26 season. 5.9% lower error than the best baseline, and the model's captain picks score about 0.75 more points per gameweek.</p>
+                <h3>Top 0.02% of 11M+ managers</h3>
+                <p>Reached the top 0.02% of more than 11 million Fantasy Premier League managers by picking captains, starters and transfers with Scout-IQ.</p>
             </article>
             <article class="feature">
                 <span class="feature-icon" aria-hidden="true">
-                    <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg>
+                    <svg class="icon-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16v-4M12 16V8M17 16V4"/></svg>
                 </span>
-                <h3>No data leakage</h3>
-                <p>52 features built only from earlier matches, with a test that proves a match's own result never leaks into its features.</p>
+                <h3>Beats the baselines</h3>
+                <p>Cut prediction error by 5.9% and raised rank correlation from 0.38 to 0.45 over the best baseline in a full-season walk-forward test, using 52 leakage-safe features.</p>
             </article>
             <article class="feature">
                 <span class="feature-icon" aria-hidden="true">
@@ -149,8 +152,8 @@
         <section class="split" aria-labelledby="how-title">
             <h2 id="how-title">How it works</h2>
             <ol class="steps">
-                <li><strong>Collect data</strong><span>Three past seasons plus the current season from the official FPL API, about 94,000 player-match rows.</span></li>
-                <li><strong>Build features</strong><span>52 rolling stats such as form, minutes, xG, xA, price and opponent strength.</span></li>
+                <li><strong>Collect data</strong><span>Four past seasons plus the current season from the official FPL API, about 123,000 player-match rows.</span></li>
+                <li><strong>Build features</strong><span>52 rolling stats such as form, minutes, xG, xA, price and opponent strength, each built from earlier matches only.</span></li>
                 <li><strong>Predict</strong><span>LightGBM predicts expected points for every player over the next five gameweeks.</span></li>
                 <li><strong>Optimise your team</strong><span>Load your FPL team and get the best XI, captain and every legal transfer scored over five gameweeks.</span></li>
                 <li><strong>Ask the agent</strong><span>A GPT agent with tool calling answers questions from the predictions and injury news (RAG).</span></li>
@@ -162,7 +165,7 @@
             <div class="stack">
                 <div>
                     <h3>Machine learning &amp; evaluation</h3>
-                    <p>Built the data pipeline and the leakage-safe features, trained the LightGBM model and evaluated it walk-forward against baselines, retraining before every gameweek as it would run live. Found and fixed real problems along the way, such as early stopping on the wrong metric and a leak in FPL's own data, and ran an experiment showing that player ownership added nothing to the model.</p>
+                    <p>Cut prediction error by 5.9% against the best baseline on the full 2025-26 season, and by 8.2% on the untouched 2026-27 season, by training LightGBM on leakage-safe features and retraining it before every gameweek as it would run live. A test proves a match's own result never leaks into its features. Cut the bias on defenders from 0.27 to 0.08 points a match by modelling FPL's new defensive-contribution points separately.</p>
                 </div>
                 <div>
                     <h3>AI agent &amp; RAG</h3>
@@ -170,7 +173,7 @@
                 </div>
                 <div>
                     <h3>Team optimiser</h3>
-                    <p>Wrote the logic that picks the best XI and captain and scores every legal transfer over the next five gameweeks in about 0.4 seconds, plus a planner for the next five gameweeks and a fixture-difficulty view built from the model's own xG data.</p>
+                    <p>Scored every legal transfer over the next five gameweeks in about 0.4 seconds by writing deterministic code that picks the best XI, captain and transfers, so FPL rules always hold. Added a planner for the next five gameweeks, a compare view for up to four players and a fixture-difficulty view built from the model's own xG data.</p>
                 </div>
                 <div>
                     <h3>Backend &amp; frontend</h3>
